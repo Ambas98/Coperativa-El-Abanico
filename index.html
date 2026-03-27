@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooperativa El Abanico — San Juan, Argentina</title>
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --rojo: #C0392B;
+            --rojo-vivo: #e63946;
+            --verde: #2d6a4f;
+            --verde-claro: #52b788;
+            --negro: #0f0f0f;
+            --carbon: #1a1a1a;
+            --gris: #222222;
+            --crema: #f5f0e8;
+            --blanco: #ffffff;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+            background: var(--negro);
+            color: var(--crema);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s, box-shadow 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.96);
+            box-shadow: 0 1px 30px rgba(192, 57, 43, 0.25);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon { width: 42px; height: 42px; }
+
+        .nav-logo-text {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--blanco);
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+        }
+
+        .nav-logo-sub {
+            font-size: 0.52rem;
+            color: var(--verde-claro);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            display: block;
+            font-family: 'Trebuchet MS', sans-serif;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(245, 240, 232, 0.75);
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--rojo-vivo);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--blanco); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .nav-hamburger span {
+            width: 26px; height: 2px;
+            background: var(--blanco);
+            transition: all 0.3s;
+            display: block;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/WhatsApp Image 2026-03-26 at 12.31.13.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+            transform: scale(1.06);
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                108deg,
+                rgba(192, 57, 43, 0.88) 0%,
+                rgba(150, 40, 28, 0.65) 38%,
+                rgba(10, 10, 10, 0.72) 65%,
+                rgba(10, 10, 10, 0.92) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 7rem 2.5rem 5rem;
+            width: 100%;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(245,240,232,0.9);
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            padding: 0.45rem 1rem;
+            margin-bottom: 1.8rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--verde-claro);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(3.8rem, 10vw, 9.5rem);
+            font-weight: 700;
+            color: var(--blanco);
+            line-height: 0.88;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+            margin-bottom: 0.2em;
+        }
+
+        .hero-title .line2 {
+            display: block;
+            color: var(--crema);
+        }
+
+        .hero-title .accent {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(245,240,232,0.5);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+            color: rgba(245, 240, 232, 0.82);
+            max-width: 480px;
+            line-height: 1.75;
+            margin-bottom: 2.8rem;
+            margin-top: 1.8rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--blanco);
+            color: var(--carbon);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.35s;
+        }
+
+        .hero-cta-primary:hover {
+            background: var(--verde-claro);
+            color: var(--blanco);
+            transform: translateX(6px);
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.35s;
+        }
+
+        .hero-cta-secondary:hover {
+            border-color: var(--blanco);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 2.5rem;
+            display: flex;
+            gap: 3rem;
+            z-index: 2;
+        }
+
+        .stat-num {
+            font-family: Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--blanco);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.58rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.55);
+            margin-top: 0.25rem;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            z-index: 2;
+        }
+
+        .hero-scroll span {
+            font-size: 0.6rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.5);
+            writing-mode: vertical-rl;
+        }
+
+        .hero-scroll-line {
+            width: 1px; height: 55px;
+            background: linear-gradient(to bottom, rgba(245, 240, 232, 0.5), transparent);
+            animation: scrollAnim 2.2s ease-in-out infinite;
+        }
+
+        @keyframes scrollAnim {
+            0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+            50% { transform: scaleY(1); opacity: 1; }
+            100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 6.5rem 2.5rem; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--rojo-vivo);
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 36px; height: 2px;
+            background: var(--rojo-vivo);
+            flex-shrink: 0;
+        }
+
+        /* ===== NOSOTROS ===== */
+        #nosotros {
+            background: var(--carbon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #nosotros::after {
+            content: '1';
+            position: absolute;
+            bottom: -3rem; right: -1rem;
+            font-family: Georgia, serif;
+            font-size: 28rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.018);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .nosotros-text h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+            font-weight: 700;
+            color: var(--blanco);
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.8rem;
+        }
+
+        .nosotros-text h2 em {
+            color: var(--rojo-vivo);
+            font-style: italic;
+        }
+
+        .nosotros-text p {
+            font-size: 0.98rem;
+            line-height: 1.82;
+            color: rgba(245, 240, 232, 0.7);
+            margin-bottom: 1.2rem;
+        }
+
+        .nosotros-text p strong { color: var(--crema); }
+
+        .nosotros-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nosotros-image::before {
+            content: '';
+            position: absolute;
+            top: -14px; left: -14px;
+            right: 14px; bottom: 14px;
+            border: 2px solid var(--rojo-vivo);
+            z-index: 0;
+        }
+
+        .nosotros-image img {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SERVICIOS ===== */
+        #servicios { background: var(--negro); }
+
+        .servicios-header { margin-bottom: 4rem; }
+
+        .servicios-header h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.4rem, 4.5vw, 4rem);
+            font-weight: 700;
+            color: var(--blanco);
+            line-height: 1.0;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .servicio-card {
+            background: var(--negro);
+            padding: 3.2rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s;
+            cursor: default;
+        }
+
+        .servicio-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--rojo-vivo);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s;
+        }
+
+        .servicio-card:hover { background: #181818; }
+        .servicio-card:hover::after { transform: scaleX(1); }
+
+        .servicio-num {
+            font-family: Georgia, serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: rgba(192, 57, 43, 0.12);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            transition: color 0.4s;
+        }
+
+        .servicio-card:hover .servicio-num { color: rgba(192, 57, 43, 0.25); }
+
+        .servicio-icon { width: 56px; height: 56px; margin-bottom: 1.5rem; }
+
+        .servicio-title {
+            font-family: Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .servicio-desc {
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: rgba(245, 240, 232, 0.55);
+        }
+
+        /* ===== GALERÍA ===== */
+        #galeria {
+            background: var(--gris);
+            padding: 6.5rem 0;
+        }
+
+        #galeria .container { padding: 0 2.5rem; }
+
+        .galeria-header { margin-bottom: 3rem; }
+
+        .galeria-header h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.4rem, 4.5vw, 4rem);
+            font-weight: 700;
+            color: var(--blanco);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        .galeria-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: var(--carbon);
+        }
+
+        .galeria-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .galeria-item:nth-child(5) { grid-column: span 2; }
+
+        .galeria-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 210px;
+            transition: transform 0.65s ease;
+        }
+
+        .galeria-item:nth-child(1) img { min-height: 440px; }
+        .galeria-item:nth-child(5) img { min-height: 210px; }
+
+        .galeria-item:hover img { transform: scale(1.06); }
+
+        .galeria-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(192, 57, 43, 0);
+            transition: background 0.4s;
+        }
+
+        .galeria-item:hover .galeria-item-overlay { background: rgba(192, 57, 43, 0.28); }
+
+        /* ===== VALORES ===== */
+        #valores {
+            background: var(--verde);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #valores::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--rojo-vivo), var(--verde-claro), var(--rojo-vivo));
+        }
+
+        .valores-header { margin-bottom: 4rem; text-align: center; }
+
+        .valores-header .section-label {
+            justify-content: center;
+        }
+        .valores-header .section-label::before { display: none; }
+
+        .valores-header h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.4rem, 4.5vw, 4rem);
+            font-weight: 700;
+            color: var(--blanco);
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .valor-item {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.35s;
+        }
+
+        .valor-item:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,0.22);
+        }
+
+        .valor-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+
+        .valor-title {
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .valor-desc {
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== QUOTE ===== */
+        #quote {
+            background: var(--rojo);
+            padding: 5.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #quote::before {
+            content: '"';
+            position: absolute;
+            top: -3rem; left: 50%;
+            transform: translateX(-50%);
+            font-family: Georgia, serif;
+            font-size: 22rem;
+            color: rgba(255,255,255,0.06);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-text {
+            font-family: Georgia, serif;
+            font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+            font-style: italic;
+            color: var(--blanco);
+            max-width: 820px;
+            margin: 0 auto 1.2rem;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 0.75rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CONTACTO ===== */
+        #contacto { background: var(--negro); }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 5.5rem;
+            align-items: start;
+        }
+
+        .contacto-info h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+            font-weight: 700;
+            color: var(--blanco);
+            line-height: 1.0;
+            margin-bottom: 2.2rem;
+        }
+
+        .contacto-info h2 span { color: var(--rojo-vivo); }
+
+        .contacto-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .contacto-detail-icon {
+            width: 42px; height: 42px;
+            background: var(--carbon);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contacto-detail-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--rojo-vivo);
+            margin-bottom: 0.2rem;
+        }
+
+        .contacto-detail-value {
+            font-size: 0.92rem;
+            color: var(--crema);
+            line-height: 1.55;
+        }
+
+        .contacto-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .form-group label {
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.5);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--carbon);
+            border: 1px solid rgba(255,255,255,0.09);
+            color: var(--crema);
+            padding: 0.9rem 1rem;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.3s;
+            resize: none;
+            -webkit-appearance: none;
+        }
+
+        .form-group select option { background: var(--carbon); }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(245,240,232,0.25);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--rojo-vivo);
+        }
+
+        .form-group textarea { height: 135px; }
+
+        .form-submit {
+            background: var(--rojo-vivo);
+            color: var(--blanco);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.35s;
+            align-self: flex-start;
+        }
+
+        .form-submit:hover {
+            background: var(--blanco);
+            color: var(--carbon);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--carbon);
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding: 3rem 2.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: Georgia, serif;
+            font-size: 1.05rem;
+            color: var(--blanco);
+            font-weight: 700;
+        }
+
+        .footer-logo span { color: var(--rojo-vivo); }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: rgba(245, 240, 232, 0.35);
+            letter-spacing: 0.08em;
+        }
+
+        /* ===== ANIMACIONES ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .delay-1 { transition-delay: 0.12s; }
+        .delay-2 { transition-delay: 0.24s; }
+        .delay-3 { transition-delay: 0.36s; }
+        .delay-4 { transition-delay: 0.48s; }
+        .delay-5 { transition-delay: 0.60s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 960px) {
+            .servicios-grid { grid-template-columns: 1fr; }
+
+            .nosotros-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nosotros-image { order: -1; }
+            .nosotros-image img { height: 380px; }
+
+            .valores-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .contacto-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(10,10,10,0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                z-index: 999;
+            }
+
+            .nav-links.open { display: flex; }
+            .nav-links a { font-size: 1.1rem; }
+            .nav-hamburger { display: flex; }
+
+            section { padding: 4.5rem 1.5rem; }
+
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .galeria-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .galeria-item:nth-child(5) { grid-column: span 2; }
+
+            .galeria-item img { min-height: 180px; }
+            .galeria-item:nth-child(1) img { min-height: 280px; }
+
+            .valores-grid { grid-template-columns: 1fr; }
+
+            .form-row { grid-template-columns: 1fr; }
+
+            .hero-stats { gap: 1.8rem; bottom: 1.5rem; left: 1.5rem; }
+            .stat-num { font-size: 2rem; }
+            .hero-scroll { display: none; }
+
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">
+            <svg class="nav-logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#2d6a4f"/>
+                <polygon points="50,6 56,24 75,24 60,35 66,53 50,42 34,53 40,35 25,24 44,24" fill="#C0392B"/>
+                <rect x="18" y="63" width="64" height="7" rx="2" fill="#52b788"/>
+                <rect x="23" y="74" width="54" height="7" rx="2" fill="#52b788"/>
+                <rect x="28" y="85" width="44" height="7" rx="2" fill="#52b788"/>
+            </svg>
+            <span class="nav-logo-text">
+                El Abanico
+                <span class="nav-logo-sub">Cooperativa de Trabajo</span>
+            </span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-label">San Juan, Argentina &nbsp;·&nbsp; Pocito, El Abanico</span>
+            <h1 class="hero-title">
+                Cooperativa
+                <span class="line2">El</span>
+                <span class="accent">Abanico</span>
+            </h1>
+            <p class="hero-subtitle">
+                Trabajadores y trabajadoras que construimos juntos un futuro digno. Obras civiles, espacios verdes y servicios agrícolas con solidaridad y profesionalismo.
+            </p>
+            <div class="hero-buttons">
+                <a href="#servicios" class="hero-cta-primary">
+                    Ver servicios
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#contacto" class="hero-cta-secondary">
+                    Solicitar presupuesto
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">+1</div>
+                <div class="stat-label">Año registrada</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Rubros de servicio</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Trabajo asociativo</div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="nosotros">
+        <div class="container">
+            <div class="nosotros-grid">
+                <div class="nosotros-text reveal-left">
+                    <div class="section-label">Quiénes somos</div>
+                    <h2>Una empresa<br><em>social</em> con raíces</h2>
+                    <p>
+                        Cooperativa El Abanico es una <strong>experiencia asociativa de trabajadores y trabajadoras rurales</strong> que decidimos formalizar nuestro trabajo en una empresa social.
+                    </p>
+                    <p>
+                        Vinculados históricamente a una organización social, incorporamos los principios de solidaridad, trabajo en equipo, cooperación, democracia y equidad. Nos propusimos poner en práctica estos principios en nuestra lucha por un <strong>trabajo digno</strong>.
+                    </p>
+                    <p>
+                        Nuestros primeros pasos fueron en la producción agroecológica. Los desafíos nos impulsaron a crecer y diversificarnos. Hoy contamos con <strong>máquinas, herramientas y un predio operativo en el distrito El Abanico, Pocito</strong>, desde donde brindamos servicios en toda la provincia.
+                    </p>
+                </div>
+                <div class="nosotros-image reveal-right">
+                    <img
+                        src="images/WhatsApp Image 2026-03-26 at 12.31.14.jpeg"
+                        alt="Equipo de la Cooperativa El Abanico trabajando en obra"
+                        loading="lazy"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <div class="container">
+            <div class="servicios-header reveal">
+                <div class="section-label">Lo que hacemos</div>
+                <h2>Nuestros<br>Servicios</h2>
+            </div>
+            <div class="servicios-grid">
+                <!-- Construcción -->
+                <div class="servicio-card reveal delay-1">
+                    <div class="servicio-num">01</div>
+                    <svg class="servicio-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="4,38 32,10 60,38" fill="none" stroke="#C0392B" stroke-width="2.5" stroke-linejoin="round"/>
+                        <rect x="8" y="38" width="48" height="18" rx="0" stroke="#C0392B" stroke-width="2.5"/>
+                        <rect x="24" y="46" width="16" height="10" stroke="#52b788" stroke-width="2"/>
+                        <rect x="12" y="42" width="10" height="8" stroke="#52b788" stroke-width="1.5"/>
+                        <rect x="42" y="42" width="10" height="8" stroke="#52b788" stroke-width="1.5"/>
+                        <line x1="32" y1="10" x2="32" y2="6" stroke="#C0392B" stroke-width="2"/>
+                        <circle cx="32" cy="5" r="2" fill="#C0392B"/>
+                    </svg>
+                    <h3 class="servicio-title">Construcción Civil</h3>
+                    <p class="servicio-desc">Pequeñas y medianas obras civiles para el sector público y privado. Albañilería, hormigonado, veredas y más. Cumplimos con todas las normas de seguridad e higiene laboral.</p>
+                </div>
+                <!-- Espacios verdes -->
+                <div class="servicio-card reveal delay-2">
+                    <div class="servicio-num">02</div>
+                    <svg class="servicio-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 56 L32 28" stroke="#52b788" stroke-width="2.5"/>
+                        <ellipse cx="32" cy="20" rx="14" ry="12" stroke="#52b788" stroke-width="2.5"/>
+                        <path d="M18 36 Q32 30 46 36" stroke="#52b788" stroke-width="2"/>
+                        <path d="M14 46 Q32 38 50 46" stroke="#52b788" stroke-width="2"/>
+                        <circle cx="32" cy="20" r="4" fill="#C0392B"/>
+                        <path d="M32 24 L32 28" stroke="#C0392B" stroke-width="2"/>
+                    </svg>
+                    <h3 class="servicio-title">Parques y Jardines</h3>
+                    <p class="servicio-desc">Mantenimiento profesional de espacios verdes públicos y privados. Poda, riego y cuidado de parques, plazas y jardines con dedicación y esmero.</p>
+                </div>
+                <!-- Agrícola -->
+                <div class="servicio-card reveal delay-3">
+                    <div class="servicio-num">03</div>
+                    <svg class="servicio-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="36" width="48" height="14" rx="3" stroke="#C0392B" stroke-width="2.5"/>
+                        <circle cx="18" cy="52" r="6" stroke="#C0392B" stroke-width="2.5"/>
+                        <circle cx="46" cy="52" r="6" stroke="#C0392B" stroke-width="2.5"/>
+                        <line x1="8" y1="43" x2="56" y2="43" stroke="#52b788" stroke-width="1.5"/>
+                        <rect x="26" y="26" width="12" height="10" rx="1" stroke="#52b788" stroke-width="2"/>
+                        <path d="M32 26 L32 14" stroke="#52b788" stroke-width="2"/>
+                        <path d="M24 18 L32 14 L40 18" stroke="#52b788" stroke-width="2"/>
+                    </svg>
+                    <h3 class="servicio-title">Servicios Agrícolas</h3>
+                    <p class="servicio-desc">Maquinaria especializada y mano de obra para el sector agropecuario. Producción agroecológica y servicios de campo con experiencia rural genuina.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+        <div class="container">
+            <div class="galeria-header reveal">
+                <div class="section-label">Nuestro trabajo</div>
+                <h2>Galería</h2>
+            </div>
+            <div class="galeria-grid">
+                <div class="galeria-item reveal delay-1">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.13.jpeg" alt="Trabajo en obra" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-2">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.14 (1).jpeg" alt="Mantenimiento espacio verde" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-3">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.14 (2).jpeg" alt="Obra civil" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-2">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.14 (3).jpeg" alt="Trabajo cooperativo" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-3">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.14.jpeg" alt="Construcción" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-1">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.15 (1).jpeg" alt="Espacios verdes" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-2">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.15 (2).jpeg" alt="Obra pública" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-3">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.15.jpeg" alt="Equipo de trabajo" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-1">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.16 (1).jpeg" alt="Mantenimiento" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-2">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.16 (2).jpeg" alt="Cooperativa en acción" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-3">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.16 (3).jpeg" alt="Proyecto civil" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+                <div class="galeria-item reveal delay-4">
+                    <img src="images/WhatsApp Image 2026-03-26 at 12.31.16.jpeg" alt="Trabajo en equipo" loading="lazy">
+                    <div class="galeria-item-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section id="valores">
+        <div class="container">
+            <div class="valores-header reveal">
+                <div class="section-label">Lo que nos guía</div>
+                <h2>Principios Cooperativos</h2>
+            </div>
+            <div class="valores-grid">
+                <div class="valor-item reveal delay-1">
+                    <div class="valor-icon">🤝</div>
+                    <h3 class="valor-title">Adhesión Voluntaria</h3>
+                    <p class="valor-desc">Puertas abiertas para quienes comparten nuestros valores. Sin discriminación de ningún tipo.</p>
+                </div>
+                <div class="valor-item reveal delay-2">
+                    <div class="valor-icon">🗳️</div>
+                    <h3 class="valor-title">Gestión Democrática</h3>
+                    <p class="valor-desc">Cada asociado tiene voz y voto. Las decisiones se toman en conjunto, con igualdad de participación.</p>
+                </div>
+                <div class="valor-item reveal delay-3">
+                    <div class="valor-icon">⚖️</div>
+                    <h3 class="valor-title">Participación Económica</h3>
+                    <p class="valor-desc">Los excedentes se distribuyen equitativamente entre los miembros de la cooperativa.</p>
+                </div>
+                <div class="valor-item reveal delay-1">
+                    <div class="valor-icon">🌱</div>
+                    <h3 class="valor-title">Autonomía e Independencia</h3>
+                    <p class="valor-desc">Tomamos nuestras propias decisiones sin depender de intereses ajenos a los de los asociados.</p>
+                </div>
+                <div class="valor-item reveal delay-2">
+                    <div class="valor-icon">📚</div>
+                    <h3 class="valor-title">Formación Permanente</h3>
+                    <p class="valor-desc">Nos capacitamos continuamente para mejorar nuestros servicios y fortalecer el movimiento cooperativo.</p>
+                </div>
+                <div class="valor-item reveal delay-3">
+                    <div class="valor-icon">🌍</div>
+                    <h3 class="valor-title">Cooperación Comunitaria</h3>
+                    <p class="valor-desc">Trabajamos junto a otras cooperativas y con nuestra comunidad para construir un mundo más justo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section id="quote">
+        <div class="container">
+            <p class="quote-text reveal">"Agradecemos a todas y todos los que nos dan la oportunidad de demostrar que el trabajo digno y la solidaridad son posibles."</p>
+            <p class="quote-author reveal delay-2">— Cooperativa El Abanico</p>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <div class="contacto-grid">
+                <div class="contacto-info reveal-left">
+                    <div class="section-label">Hablemos</div>
+                    <h2>¿Necesitás un <span>presupuesto</span>?</h2>
+                    <div class="contacto-detail">
+                        <div class="contacto-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contacto-detail-label">Ubicación</div>
+                            <div class="contacto-detail-value">Distrito El Abanico, Pocito<br>San Juan, Argentina</div>
+                        </div>
+                    </div>
+                    <div class="contacto-detail">
+                        <div class="contacto-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.36 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 14.9v2.02z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contacto-detail-label">Cobertura</div>
+                            <div class="contacto-detail-value">Sector público y privado<br>Provincia de San Juan</div>
+                        </div>
+                    </div>
+                    <div class="contacto-detail">
+                        <div class="contacto-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contacto-detail-label">Disponibilidad</div>
+                            <div class="contacto-detail-value">Lunes a Viernes<br>08:00 — 18:00 hs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <form class="contacto-form" onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="servicio">Servicio de interés</label>
+                            <select id="servicio" name="servicio">
+                                <option value="">Seleccioná un servicio</option>
+                                <option value="construccion">Construcción Civil</option>
+                                <option value="espacios-verdes">Mantenimiento de Parques y Jardines</option>
+                                <option value="agricola">Servicios Agrícolas</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Contanos sobre tu proyecto o consulta..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Enviar consulta →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">Cooperativa <span>El Abanico</span></div>
+            <div class="footer-copy">© 2025 · Distrito El Abanico, Pocito, San Juan, Argentina</div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // Parallax hero
+        const heroBg = document.getElementById('heroBg');
+        window.addEventListener('scroll', () => {
+            const offset = window.scrollY;
+            if (offset < window.innerHeight * 1.2) {
+                heroBg.style.transform = `scale(1.06) translateY(${offset * 0.25}px)`;
+            }
+        }, { passive: true });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+
+        // Form feedback
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            const orig = btn.textContent;
+            btn.textContent = '¡Consulta enviada! ✓';
+            btn.style.background = '#2d6a4f';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = orig;
+                btn.style.background = '';
+                btn.disabled = false;
+                e.target.reset();
+            }, 3500);
+        }
+    </script>
+
+</body>
+</html>
